@@ -61,6 +61,7 @@ window.Effects = (function () {
     });
     page.querySelectorAll(GLASS).forEach((el) => el.classList.add("glass"));
     page.querySelectorAll("[data-scramble]").forEach(scramble);
+    page.querySelectorAll("[data-pixel-form]").forEach(pixelForm);
 
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver(
@@ -136,5 +137,78 @@ window.Effects = (function () {
     el._scr = requestAnimationFrame(tick);
   }
 
-  return { init, scramble };
+  /* ---- a picture forms out of code, then coarse pixels, then sharpens ----
+     Only draws onto the canvas (never reads it back), so it also works
+     when the page is opened straight from disk. */
+  function pixelForm(img) {
+    const box = img.parentElement;
+    if (calm || !box) return;
+    const run = () => {
+      const w = img.clientWidth;
+      const h = img.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.setAttribute("aria-hidden", "true");
+      box.append(cv);
+      box.classList.add("is-forming");
+      const ctx = cv.getContext("2d");
+      const tiny = document.createElement("canvas");
+      const tctx = tiny.getContext("2d");
+      const color = getComputedStyle(document.documentElement).getPropertyValue("--coral").trim() || "#ff8e74";
+      // draw the picture at 1 dot per cell, then blow it up with hard edges
+      const pixelate = (cell) => {
+        const cw = Math.max(1, Math.round(cv.width / cell));
+        const ch = Math.max(1, Math.round(cv.height / cell));
+        tiny.width = cw;
+        tiny.height = ch;
+        tctx.clearRect(0, 0, cw, ch);
+        tctx.drawImage(img, 0, 0, cw, ch);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(tiny, 0, 0, cw, ch, 0, 0, cv.width, cv.height);
+      };
+      const CODE = 900; // ms of flickering code
+      const STEPS = [26, 18, 12, 8, 5, 3]; // then pixels that get finer
+      const STEP = 120;
+      const start = performance.now();
+      let last = 0;
+      const tick = (now) => {
+        const t = now - start;
+        if (now - last < 50) return requestAnimationFrame(tick);
+        last = now;
+        ctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        if (t < CODE) {
+          // a grid of random code glyphs, more of them as time goes on
+          const cell = 22 * dpr;
+          ctx.font = `700 ${cell * 0.9}px ui-monospace, Consolas, monospace`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = color;
+          const fill = 0.25 + 0.75 * (t / CODE);
+          for (let y = cell / 2; y < cv.height; y += cell)
+            for (let x = cell / 2; x < cv.width; x += cell)
+              if (Math.random() < fill) ctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], x, y);
+          // keep only the glyphs that sit on the picture
+          ctx.globalCompositeOperation = "destination-in";
+          pixelate(cell);
+        } else {
+          const i = Math.floor((t - CODE) / STEP);
+          if (i >= STEPS.length) {
+            cv.remove();
+            box.classList.remove("is-forming");
+            return;
+          }
+          pixelate(STEPS[i] * dpr);
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    img.complete ? run() : img.addEventListener("load", run, { once: true });
+  }
+
+  return { init, scramble, pixelForm };
 })();

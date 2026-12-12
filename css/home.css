@@ -6,22 +6,38 @@
 }
 .home-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 0 0 8px;
+  text-align: center;
+  margin: 0 0 6px;
 }
-.home-title {
-  margin: 0;
-  font-family: var(--font-gothic);
-  font-weight: 800;
-  font-size: clamp(48px, 7.5vw, 96px);
-  line-height: 0.95;
-  color: var(--cream);
-  text-shadow: 0 0 22px rgba(255, 142, 116, 0.25);
+.home-logo {
+  position: relative;
+  width: clamp(260px, 52vw, 600px);
+  margin: 0 0 14px;
 }
-.home-head__side {
-  text-align: right;
+.home-logo img,
+.home-logo canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(255, 142, 116, 0.3));
+}
+.home-logo canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.home-logo.is-forming img {
+  visibility: hidden;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 .home-head__hint {
   margin: 4px 0 10px;
@@ -108,16 +124,6 @@
   font-size: 13px;
 }
 
-@media (max-width: 820px) {
-  .home-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .home-head__side {
-    text-align: left;
-  }
-}
 @media (max-width: 700px) {
   .trail--home {
     height: 860px;
