@@ -120,8 +120,8 @@
   const footer = `
     <footer class="site-footer">
       <div class="divider"></div>
-      <p class="site-footer__script">All that we see or seem is but a dream within a dream.</p>
-      <p class="site-footer__cite">— Edgar Allan Poe</p>
+      <p class="site-footer__script">A branch cannot comprehend that it is merely a part of the tree.</p>
+      <p class="site-footer__cite">— Blaise Pascal</p>
       <div class="site-footer__row">
         <span>&copy; ${S.year} ${S.name}</span>
         <nav class="site-footer__nav" aria-label="Footer">

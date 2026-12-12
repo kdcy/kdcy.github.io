@@ -22,8 +22,8 @@ window.SITE = {
       type: "folder",
       lang: "HTML",
       children: [
-        { file: "01-project-one.html", href: "projects.html#project-1", type: "html" },
-        { file: "02-hour-of-code.js", href: "projects.html#project-2", type: "js" },
+        { file: "01-logic-gates.html", href: "projects.html#project-1", type: "html" },
+        { file: "02-hour-of-ai.js", href: "projects.html#project-2", type: "js" },
         { file: "03-robotics.ino", href: "projects.html#project-3", type: "ino" },
         { file: "04-this-website.css", href: "projects.html#project-4", type: "css" },
       ],

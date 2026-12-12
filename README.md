@@ -12,7 +12,7 @@ cream and coral. Hosted on GitHub Pages.
 | --- | --- | --- |
 | `index.html` | Home | My name and the whole résumé along one string: photo + intro, background, education, skills, all four projects, activities, links. Every chapter is open. |
 | `about.md` | About | Background, education timeline, skills, activities |
-| `projects/` | Projects | Project 1, Hour of Code, Robotics, this website |
+| `projects/` | Projects | Logic Gates, Hour of AI, Robotics, this website |
 | `GuitarMaster.exe` | GuitarMaster | **The game**, separate from the site: play guitar chords to unlock résumé sections. Also launched from the coral button at the top. |
 
 ## Features

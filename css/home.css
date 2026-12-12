@@ -53,7 +53,57 @@
 
 /* the home trail is a little taller: chapters carry pictures */
 .trail--home {
-  height: clamp(600px, calc(100vh - 230px), 720px);
+  height: clamp(700px, calc(100vh - 170px), 860px);
+}
+
+/* ---- bigger chapter cards with a layered background ---- */
+.trail--home .stop__card {
+  left: -330px;
+  width: 660px;
+  padding: 22px 28px 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 142, 116, 0.2), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(233, 112, 90, 0.12), transparent 60%),
+    linear-gradient(160deg, rgba(53, 53, 53, 0.55), rgba(28, 28, 28, 0.7));
+}
+/* a dithered pixel grid that fades out toward the text */
+.trail--home .stop__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(243, 239, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 239, 232, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(255, 142, 116, 0.22) 1px, transparent 1.5px);
+  background-size: 24px 24px, 24px 24px, 8px 8px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+  mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+}
+/* the chapter number, huge and faint, behind everything */
+.stop__ghost {
+  position: absolute;
+  right: -6px;
+  bottom: -46px;
+  z-index: -1;
+  font-family: var(--font-gothic);
+  font-size: 210px;
+  line-height: 1;
+  color: rgba(255, 142, 116, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+.trail--home .stop__num {
+  font-size: 44px;
+}
+.trail--home .stop__title {
+  font-size: 46px;
+}
+.trail--home .stop__body {
+  font-size: 15.5px;
 }
 .chord-badge--tag {
   font-family: var(--font-mono);
@@ -66,7 +116,7 @@
 }
 .stop__card p {
   margin: 0 0 8px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.5;
   color: var(--cream-dim);
 }
@@ -74,8 +124,8 @@
 /* picture + text */
 .chapter--media {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
 }
 .chapter__photo,
@@ -94,8 +144,9 @@
   border-radius: 6px;
 }
 .chapter__photo img {
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: 60% 20%;
 }
 .chapter__shot img {
   aspect-ratio: 16 / 10;
@@ -124,9 +175,30 @@
   font-size: 13px;
 }
 
+@media (max-width: 1100px) {
+  .trail--home .stop__card {
+    left: -265px;
+    width: 530px;
+  }
+  .chapter--media {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
 @media (max-width: 700px) {
   .trail--home {
-    height: 860px;
+    height: 920px;
+  }
+  .trail--home .stop__card {
+    left: -150px;
+    width: 300px;
+    padding: 16px 18px 14px;
+  }
+  .trail--home .stop__title {
+    font-size: 36px;
+  }
+  .stop__ghost {
+    font-size: 140px;
+    bottom: -30px;
   }
   .chapter--media {
     grid-template-columns: 92px minmax(0, 1fr);

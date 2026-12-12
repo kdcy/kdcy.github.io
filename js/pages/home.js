@@ -11,13 +11,14 @@
   const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "");
 
   const head = (c, i) => `
+    <span class="stop__ghost" aria-hidden="true">${pad(i + 1)}</span>
     <div class="stop__head"><span class="stop__num">${pad(i + 1)}</span><span class="chord-badge chord-badge--tag">${c.tag}</span></div>
     <h2 class="stop__title">${c.title}</h2>`;
 
   const body = {
     intro: (c) => `
       <div class="chapter chapter--media">
-        <div class="chapter__photo"><img src="${c.photo}" alt="Photo of ${SITE.name}" width="400" height="400" /></div>
+        <div class="chapter__photo"><img src="${c.photo}" alt="Photo of ${SITE.name}" width="480" height="600" /></div>
         <div>${c.lines.map((l) => `<p>${l}</p>`).join("")}</div>
       </div>`,
     list: (c) => `
@@ -64,7 +65,7 @@
   decode(0);
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea") || !document.querySelector(".palette").hidden) return;
+    if (e.target.closest?.("input, textarea") || !document.querySelector(".palette").hidden) return;
     if (e.key === "ArrowRight") trail.view(trail.viewing + 1);
     else if (e.key === "ArrowLeft") trail.view(trail.viewing - 1);
   });

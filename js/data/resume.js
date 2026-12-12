@@ -30,8 +30,8 @@ window.RESUME = {
       seal: "Seal of Origins",
       chord: "Em",
       entries: [
-        { label: "Where I'm from", detail: "[City, country — one line about growing up there.]" },
-        { label: "How I got into tech", detail: "[The moment that started it.]" },
+        { label: "Where I'm from", detail: "I'm Chechen but was born here in Baku, Azerbaijan. Grew up here, yet haven't learnt the language well." },
+        { label: "How I got into tech", detail: "Got into tech after watching Formula 1 and the engineering behind it." },
       ],
     },
     {
@@ -40,8 +40,8 @@ window.RESUME = {
       seal: "Seal of the Scholar",
       chord: "Am",
       entries: [
-        { label: "[University]", detail: "[Degree / major], 2025 — now. [Favourite course.]" },
-        { label: "[High school]", detail: "[Years]. [One line about it.]" },
+        { label: "ADA University", detail: "Electrical & Electronics Engineering, 1st year. Favourite course: Public Speaking." },
+        { label: "School No. 20", detail: "Finished school here." },
       ],
     },
     {
@@ -50,10 +50,9 @@ window.RESUME = {
       seal: "Seal of the Craft",
       chord: "C",
       entries: [
-        { label: "HTML & CSS", detail: "[e.g. built this whole gothic theme by hand.]" },
-        { label: "JavaScript", detail: "[e.g. wrote the guitar you're playing right now.]" },
-        { label: "Git & GitHub", detail: "[add, commit, push — and what it saved you from.]" },
-        { label: "Guitar", detail: "[How long you've played, what you play.]" },
+        { label: "Public speaking", detail: "A pretty good orator." },
+        { label: "Drums", detail: "Amateur drums player." },
+        { label: "Music", detail: "Metalcore enthusiast." },
       ],
     },
     {
@@ -62,9 +61,9 @@ window.RESUME = {
       seal: "Seal of Works",
       chord: "G",
       entries: [
-        { label: "Project 1", detail: "[One-line summary.]", href: "projects.html#project-1" },
-        { label: "Hour of Code", detail: "[One-line summary.]", href: "projects.html#project-2" },
-        { label: "Robotics", detail: "[One-line summary.]", href: "projects.html#project-3" },
+        { label: "Logic Gates", detail: "NOT, AND and OR gates.", href: "projects.html#project-1" },
+        { label: "Hour of AI", detail: "Taught 7th graders at School No. 60 the basics of algorithms and programming.", href: "projects.html#project-2" },
+        { label: "Robotics", detail: "Coded a LEGO EV3 robot to follow a taped path.", href: "projects.html#project-3" },
         { label: "This website", detail: "A VS Code-shaped site in charcoal, cream and coral, with a cursed guitar inside.", href: "projects.html#project-4" },
       ],
     },
