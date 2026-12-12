@@ -1,0 +1,49 @@
+/* ==========================================================
+   Design tokens — palette, type, spacing
+   Palette: charcoal / cream / coral (from the "Wrapped" card)
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;800&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Pinyon+Script&display=swap");
+
+:root {
+  /* surfaces */
+  --bg-deep: #1c1c1c;      /* title bar, activity bar */
+  --bg-side: #232323;      /* explorer */
+  --bg: #2a2a2a;           /* editor */
+  --bg-raise: #353535;     /* cards, quote box */
+  --bg-hover: #3d3d3d;
+  --line: #3f3f3f;         /* hairlines */
+  --line-strong: #5c5c5c;
+
+  /* ink */
+  --cream: #f3efe8;
+  --cream-dim: #c9c4bb;
+  --muted: #8e8a84;
+  --ink: #1f1f1f;          /* text on coral / cream */
+
+  /* accent */
+  --coral: #ff8e74;
+  --coral-deep: #e9705a;
+  --coral-soft: rgba(255, 142, 116, 0.14);
+
+  /* type */
+  --font-gothic: "Grenze Gotisch", "Old English Text MT", serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --font-script: "Pinyon Script", "Segoe Script", cursive;
+
+  /* ornate cross as a CSS mask (timeline bullets) */
+  --cross-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'><path d='M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z'/><path transform='rotate(-90 50 45)' d='M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z'/><path transform='rotate(90 50 45)' d='M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z'/><path d='M46.5 51V100Q40 101.5 37.5 110Q45.5 112 50 121Q54.5 112 62.5 110Q60 101.5 53.5 100V51Z'/><circle cx='50' cy='45' r='9'/></svg>");
+
+  /* sizing */
+  --titlebar-h: 34px;
+  --tabs-h: 38px;
+  --status-h: 24px;
+  --activity-w: 48px;
+  --sidebar-w: 250px;
+  --gutter-w: 52px;
+  --line-h: 22px;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+}
