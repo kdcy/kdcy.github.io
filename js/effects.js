@@ -60,6 +60,7 @@ window.Effects = (function () {
       el.style.setProperty("--d", Math.max(0, sibs.indexOf(el)));
     });
     page.querySelectorAll(GLASS).forEach((el) => el.classList.add("glass"));
+    page.querySelectorAll("[data-scramble]").forEach(scramble);
 
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver(
@@ -104,5 +105,36 @@ window.Effects = (function () {
     });
   }
 
-  return { init };
+  /* ---- big titles decode from code: >><0101 → letters → words ---- */
+  const GLYPHS = "01<>/\\{}[]=+*#_$%&;:01";
+  const esc = (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] || c;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function scramble(el) {
+    const text = el.dataset.text || (el.dataset.text = el.textContent.trim());
+    el.setAttribute("aria-label", text);
+    cancelAnimationFrame(el._scr || 0);
+    if (calm) return (el.textContent = text);
+    const start = performance.now();
+    // each letter settles at its own time, left to right with a little jitter
+    const at = [...text].map((_, i) => 180 + i * 45 + Math.random() * 220);
+    let last = 0;
+    const tick = (now) => {
+      const t = now - start;
+      if (now - last > 45) {
+        last = now;
+        el.innerHTML = [...text]
+          .map((ch, i) =>
+            ch === " " || t >= at[i]
+              ? esc(ch)
+              : `<span class="scr" aria-hidden="true">${esc(GLYPHS[(Math.random() * GLYPHS.length) | 0])}</span>`
+          )
+          .join("");
+      }
+      if (t < Math.max(...at)) el._scr = requestAnimationFrame(tick);
+      else el.textContent = text;
+    };
+    el._scr = requestAnimationFrame(tick);
+  }
+
+  return { init, scramble };
 })();

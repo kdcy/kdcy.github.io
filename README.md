@@ -10,7 +10,7 @@ cream and coral. Hosted on GitHub Pages.
 
 | File in the IDE | Page | What's on it |
 | --- | --- | --- |
-| `index.html` | Home | The КАДУЦЕЙ logo and the whole résumé along one string: photo + intro, background, education, skills, all four projects, activities, links. Every chapter is open. |
+| `index.html` | Home | My name and the whole résumé along one string: photo + intro, background, education, skills, all four projects, activities, links. Every chapter is open. |
 | `about.md` | About | Background, education timeline, skills, activities |
 | `projects/` | Projects | Project 1, Hour of Code, Robotics, this website |
 | `GuitarMaster.exe` | GuitarMaster | **The game**, separate from the site: play guitar chords to unlock résumé sections. Also launched from the coral button at the top. |
@@ -29,7 +29,7 @@ cream and coral. Hosted on GitHub Pages.
   Sound is synthesized in the browser (Karplus-Strong plucked strings plus a generated reverb). XP, levels and
   achievements are saved in `localStorage`. Keys: `1`–`6` pluck strings, `Space` strums, `H` hint, `C` clear,
   `←`/`→` move along the trail.
-- The КАДУЦЕЙ logo is drawn by `tools/make-logo.py`. Ornaments (pixel crosses, barbed vines, dividers) are drawn in SVG by code.
+- Big titles decode from code (`>><0101`) into letters, then words (`Effects.scramble` in `js/effects.js`). Ornaments (pixel crosses, barbed vines, dividers) are drawn in SVG by code.
 - Background: drifting coral glow, glass cards, headings that blur in.
 - Responsive: on phones the explorer becomes a slide-out drawer.
 
@@ -47,7 +47,7 @@ cream and coral. Hosted on GitHub Pages.
 │   ├── components.css    page content: cards, timeline, projects, footer
 │   ├── effects.css       glow background, glass, reveal animations
 │   ├── trail.css         the string with chapters (Home and the game)
-│   ├── home.css          Home: logo header, chapter cards
+│   ├── home.css          Home: name header, chapter cards
 │   └── guitar.css        the game: guitar, stats
 ├── js/
 │   ├── config.js         ← name, GitHub username, pages (edit this first)
@@ -62,8 +62,7 @@ cream and coral. Hosted on GitHub Pages.
 │   │   ├── guitar-view.js    the playable guitar (drawn as a shadow)
 │   │   └── string-trail.js   sections laid along one string
 │   └── pages/            page-specific scripts (home.js, guitar.js)
-├── tools/make-logo.py    draws assets/img/logo.svg
-└── assets/img/           logo, profile photo, project screenshots, favicon
+└── assets/img/           profile photo, project screenshots, favicon
 ```
 
 ## Run locally

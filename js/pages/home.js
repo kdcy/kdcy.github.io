@@ -40,17 +40,24 @@
 
   const stops = CHAPTERS.map((c, i) => ({ id: "ch-" + i, html: head(c, i) + body[c.kind](c) }));
   const done = stops.map(() => "done");
+  // the chapter title you land on decodes from code into words
+  const decode = (i) => {
+    const t = el.querySelectorAll(".stop__title")[i];
+    if (t && window.Effects) Effects.scramble(t);
+  };
   let trail = null;
   trail = StringTrail(el, stops, {
     onView: (i) => {
       if (!trail) return;
       trail.update(done, i); // the pick and the coral follow you
       trail.vibrate(0.25);
+      decode(i);
       document.querySelector("[data-chapter]").textContent = `${pad(i + 1)} / ${pad(stops.length)} · ${CHAPTERS[i].title}`;
     },
   });
   trail.update(done, 0);
   trail.view(0, false);
+  decode(0);
 
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea") || !document.querySelector(".palette").hidden) return;

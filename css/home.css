@@ -1,5 +1,5 @@
 /* ==========================================================
-   Home: logo header + every chapter open along the string
+   Home: name header + every chapter open along the string
    ========================================================== */
 .page--home {
   max-width: 1240px;
@@ -9,17 +9,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin: -40px 0 -36px;
+  margin: 0 0 8px;
 }
-.home-head__logo {
-  margin: 0 0 0 -60px;
-  flex: 0 1 440px;
-}
-.home-head__logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 22px rgba(255, 142, 116, 0.28));
+.home-title {
+  margin: 0;
+  font-family: var(--font-gothic);
+  font-weight: 800;
+  font-size: clamp(48px, 7.5vw, 96px);
+  line-height: 0.95;
+  color: var(--cream);
+  text-shadow: 0 0 22px rgba(255, 142, 116, 0.25);
 }
 .home-head__side {
   text-align: right;
@@ -34,14 +33,6 @@
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--coral);
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 /* the home trail is a little taller: chapters carry pictures */
@@ -121,12 +112,7 @@
   .home-head {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 0;
-  }
-  .home-head__logo {
-    flex: none;
-    margin-left: -30px;
-    width: min(100%, 460px);
+    gap: 10px;
   }
   .home-head__side {
     text-align: left;
@@ -143,4 +129,14 @@
   .stop__card p {
     font-size: 13.5px;
   }
+}
+
+/* ---- code-to-letters scramble on big titles (js/effects.js) ---- */
+.scr {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78em;
+  color: var(--coral);
+  opacity: 0.85;
+  font-variant-ligatures: none;
 }

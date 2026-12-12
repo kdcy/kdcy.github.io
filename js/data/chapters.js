@@ -14,8 +14,8 @@ window.CHAPTERS = [
     tag: "index.html",
     photo: "assets/img/profile.svg", // TODO: your photo, e.g. assets/img/me.jpg
     lines: [
-      "[Your major] student at [University].",
-      "[2–3 sentences in your own voice: who you are, what you're into outside class, and what you want to build next.]",
+      "Electrical & Electronics Engineering at ADA University.",
+      "I'm Abubakar Aliev, love to live life carelessly and eventually want to reach a point in life where I can lay all day in bed without working. Unfortunately pretty unrealistic.",
     ],
   },
   {
@@ -23,8 +23,8 @@ window.CHAPTERS = [
     title: "Background",
     tag: "about.md",
     items: [
-      { label: "Where I'm from", detail: "[City, country. One line about growing up there.]" },
-      { label: "How I got into tech", detail: "[The moment that started it.]" },
+      { label: "Where I'm from", detail: "I'm Chechen but was born here in Baku, Azerbaijan. Grew up here, yet haven't learnt the language well." },
+      { label: "How I got into tech", detail: "Got into tech after watching Formula 1 and the engineering behind it." },
     ],
   },
   {
@@ -32,8 +32,9 @@ window.CHAPTERS = [
     title: "Education",
     tag: "about.md",
     items: [
-      { label: "[University]", detail: "[Degree / major], 2025 to now. [Favourite course.]" },
-      { label: "[High school]", detail: "[Years]. [One line about it.]" },
+      { label: "ADA University", detail: "Electrical & Electronics Engineering, undergraduate. Started this year, 1st year." },
+      { label: "Favourite course", detail: "Public Speaking." },
+      { label: "School No. 20", detail: "Finished school here." },
     ],
   },
   {
@@ -41,10 +42,9 @@ window.CHAPTERS = [
     title: "Skills",
     tag: "about.md",
     items: [
-      { label: "HTML & CSS", detail: "[What you can build with them.]" },
-      { label: "JavaScript", detail: "[What you've made with it.]" },
-      { label: "Git & GitHub", detail: "[How you use them.]" },
-      { label: "Guitar", detail: "[How long you've played, what you play.]" },
+      { label: "Public speaking", detail: "A pretty good orator." },
+      { label: "Drums", detail: "Amateur drums player." },
+      { label: "Music", detail: "Metalcore enthusiast." },
     ],
   },
   {
