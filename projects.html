@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects</title>
+    <meta name="description" content="Projects: Project 1, Hour of Code, Robotics and this website." />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/shell.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => document.body.classList.add("shell-ready"), 2000);
+    </script>
+  </head>
+
+  <body data-page="projects">
+    <main class="page page--projects">
+      <div class="thorn-strip thorn-strip--left" data-seed="11"></div>
+
+      <header>
+        <p class="comment">projects/ — 4 files, all of them mine</p>
+        <h1 class="page-title">Projects</h1>
+        <p class="lede">[One line about what ties these together, or what you learned across them.]</p>
+      </header>
+
+      <!-- ===== Project 1 ===== -->
+      <article class="project" id="project-1" data-outline="Project 1">
+        <figure class="project__media">
+          <span class="project__num" aria-hidden="true">I</span>
+          <!-- TODO: replace with a screenshot -->
+          <img src="assets/img/projects/project-1.svg" alt="Screenshot of Project 1" width="800" height="500" loading="lazy" />
+          <figcaption>01-project-one.html</figcaption>
+        </figure>
+        <div class="project__body">
+          <p class="project__file">// project 01</p>
+          <h2>[Project 1 title]</h2>
+          <div class="project__tags">
+            <span class="pill pill--sm">SITE 1101</span>
+            <span class="pill pill--sm pill--ghost">[tool]</span>
+            <span class="pill pill--sm pill--ghost">[tool]</span>
+          </div>
+          <p>[What was the task, what did you make, and what was the hardest part? 3–4 sentences.]</p>
+          <dl class="project__meta">
+            <dt>when</dt><dd>[month year]</dd>
+            <dt>role</dt><dd>[solo / team of N]</dd>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" href="#">View project</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Project 2 — Hour of Code ===== -->
+      <article class="project" id="project-2" data-outline="Hour of Code">
+        <figure class="project__media">
+          <span class="project__num" aria-hidden="true">II</span>
+          <img src="assets/img/projects/hour-of-code.svg" alt="Screenshot from the Hour of Code project" width="800" height="500" loading="lazy" />
+          <figcaption>02-hour-of-code.js</figcaption>
+        </figure>
+        <div class="project__body">
+          <p class="project__file">// project 02</p>
+          <h2>Hour of Code</h2>
+          <div class="project__tags">
+            <span class="pill pill--sm">SITE 1101</span>
+            <span class="pill pill--sm pill--ghost">[activity name]</span>
+          </div>
+          <p>[Which Hour of Code activity you did (or ran for others), what you built, and one thing that surprised you.]</p>
+          <dl class="project__meta">
+            <dt>when</dt><dd>[month year]</dd>
+            <dt>role</dt><dd>[participant / volunteer]</dd>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" href="#">View project</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Project 3 — Robotics ===== -->
+      <article class="project" id="project-3" data-outline="Robotics">
+        <figure class="project__media">
+          <span class="project__num" aria-hidden="true">III</span>
+          <img src="assets/img/projects/robotics.svg" alt="Photo of the robot from the Robotics project" width="800" height="500" loading="lazy" />
+          <figcaption>03-robotics.ino</figcaption>
+        </figure>
+        <div class="project__body">
+          <p class="project__file">// project 03</p>
+          <h2>Robotics</h2>
+          <div class="project__tags">
+            <span class="pill pill--sm">SITE 1101</span>
+            <span class="pill pill--sm pill--ghost">[kit / board]</span>
+            <span class="pill pill--sm pill--ghost">[sensors]</span>
+          </div>
+          <p>[What the robot had to do, how your team built it, what broke, and how you fixed it. A photo of the robot goes a long way here.]</p>
+          <dl class="project__meta">
+            <dt>when</dt><dd>[month year]</dd>
+            <dt>team</dt><dd>[names or "team of N"]</dd>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" href="#">Watch the demo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Project 4 — this website ===== -->
+      <article class="project" id="project-4" data-outline="This website">
+        <figure class="project__media">
+          <span class="project__num" aria-hidden="true">IV</span>
+          <img src="assets/img/projects/this-website.svg" alt="Screenshot of this website" width="800" height="500" loading="lazy" />
+          <figcaption>04-this-website.css</figcaption>
+        </figure>
+        <div class="project__body">
+          <p class="project__file">// project 04</p>
+          <h2>This website</h2>
+          <div class="project__tags">
+            <span class="pill pill--sm">HTML</span>
+            <span class="pill pill--sm">CSS</span>
+            <span class="pill pill--sm">JavaScript</span>
+            <span class="pill pill--sm pill--ghost">GitHub Pages</span>
+          </div>
+          <p>[Why a VS Code frame, why the gothic look, what you'd add next. Mention the crypt game.]</p>
+          <dl class="project__meta">
+            <dt>when</dt><dd>December 2026</dd>
+            <dt>stack</dt><dd>plain HTML, CSS, JavaScript — no frameworks</dd>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" data-repo-link href="#">Source on GitHub</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/sprite.js"></script>
+    <script src="js/ornaments.js"></script>
+    <script src="js/shell.js"></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home</title>
+    <meta name="description" content="Personal website and portfolio." />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/shell.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => document.body.classList.add("shell-ready"), 2000);
+    </script>
+  </head>
+
+  <body data-page="home">
+    <!-- Everything inside <main> is yours to edit. js/shell.js wraps it in the IDE frame. -->
+    <main class="page page--home">
+      <div class="thorn-strip thorn-strip--right" data-seed="4"></div>
+
+      <!-- ===== hero ===== -->
+      <section class="hero" aria-label="Introduction">
+        <div class="hero__photo">
+          <div class="zebra">
+            <!-- TODO: put your photo in assets/img/ and change the src -->
+            <img src="assets/img/profile.svg" alt="Portrait photo" width="400" height="400" />
+          </div>
+          <span class="year-badge" data-text="2026">2026</span>
+        </div>
+
+        <div class="hero__text">
+          <p class="eyebrow">[Your major] student</p>
+          <h1 class="hero__name" data-site="name">Your Name</h1>
+          <span class="pill">[One-word title]</span>
+          <p class="hero__script">“[a motto you actually live by]”</p>
+        </div>
+
+        <svg class="hero__cross" aria-hidden="true"><use href="#orn-cross" /></svg>
+      </section>
+
+      <!-- ===== "wrapped" cards ===== -->
+      <section class="wrapped" aria-label="At a glance">
+        <figure class="quote-card">
+          <blockquote>“[Something you say way too often]”</blockquote>
+          <figcaption><span data-site="name">Your Name</span>, [date]</figcaption>
+        </figure>
+
+        <div class="wrapped__right">
+          <div class="ranked">
+            <header><b>Top tools</b><small>hours this term</small></header>
+            <!-- TODO: your real tools + rough hours -->
+            <ol>
+              <li><b>VS Code</b><span>000</span></li>
+              <li><b>HTML</b><span>00</span></li>
+              <li><b>CSS</b><span>00</span></li>
+              <li><b>JavaScript</b><span>00</span></li>
+              <li><b>Python</b><span>00</span></li>
+            </ol>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <small>Projects shipped</small>
+              <strong>4</strong>
+            </div>
+            <div class="stat">
+              <small>GitHub repos</small>
+              <strong data-gh="public_repos">—</strong>
+            </div>
+            <div class="stat">
+              <small>Longest streak</small>
+              <strong>[00] days</strong>
+            </div>
+            <div class="stat">
+              <small>Signature move</small>
+              <strong>[yours]</strong>
+              <span class="pill pill--sm">#1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== who I am ===== -->
+      <section class="summary-box" aria-label="Summary">
+        <p>
+          [Write 3–4 sentences in your own voice: who you are, where you study, what you're
+          into outside class, and what you want to build next. Your instructor will check that
+          this isn't generic AI text, so make it sound like you talking.]
+        </p>
+      </section>
+
+      <div class="btn-row">
+        <a class="btn btn--coral" href="about.html">Read about.md</a>
+        <a class="btn" href="projects.html">Open projects/</a>
+        <a class="btn" href="crypt.html">Run crypt.exe</a>
+      </div>
+
+      <p class="card-footer">
+        <span>Wrapped <span id="year-now">2026</span></span>
+        <span>4 projects · 1 crypt · 0 regrets</span>
+      </p>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/sprite.js"></script>
+    <script src="js/ornaments.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/pages/home.js"></script>
+  </body>
+</html>

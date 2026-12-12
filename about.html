@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About</title>
+    <meta name="description" content="Background, education, skills and activities." />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/shell.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => document.body.classList.add("shell-ready"), 2000);
+    </script>
+  </head>
+
+  <body data-page="about">
+    <main class="page page--about">
+      <div class="thorn-strip thorn-strip--right" data-seed="7"></div>
+
+      <header>
+        <pre class="frontmatter">---
+<b>title:</b>   About
+<b>author:</b>  <span data-site="name">Your Name</span>
+<b>status:</b>  still compiling
+---</pre>
+        <h1 class="page-title">About me</h1>
+        <p class="lede">
+          [One or two sentences that set the tone — the version of you that you'd give someone at a
+          party, not a cover letter.]
+        </p>
+      </header>
+
+      <!-- ===== background ===== -->
+      <h2 class="section-title" id="background">Background</h2>
+      <div class="prose">
+        <p>
+          [Where you grew up, what got you into computers / your field, and one specific moment that
+          stuck with you. Specific beats impressive.]
+        </p>
+        <p>
+          [What you study now and why. Mention anything you're <strong>actually proud of</strong>.]
+        </p>
+      </div>
+
+      <!-- ===== education ===== -->
+      <h2 class="section-title" id="education">Education</h2>
+      <ol class="timeline">
+        <li>
+          <span class="timeline__when">2025 — now</span>
+          <h3>[University name]</h3>
+          <p>[Degree / major]. Courses I liked: SITE 1101 Principles of Information Systems, [...]</p>
+        </li>
+        <li>
+          <span class="timeline__when">[year — year]</span>
+          <h3>[High school]</h3>
+          <p>[Focus, results, anything worth a line.]</p>
+        </li>
+      </ol>
+
+      <!-- ===== skills ===== -->
+      <h2 class="section-title" id="skills" data-outline="Skills">Skills &amp; tools</h2>
+      <!-- class="is-strong" = highlighted in coral -->
+      <ul class="chips">
+        <li class="is-strong">HTML</li>
+        <li class="is-strong">CSS</li>
+        <li>JavaScript</li>
+        <li>Git &amp; GitHub</li>
+        <li>[Python]</li>
+        <li>[Arduino / robotics]</li>
+        <li>[Language: English]</li>
+        <li>[Language: ...]</li>
+      </ul>
+
+      <!-- ===== activities ===== -->
+      <h2 class="section-title" id="activities">Activities</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="pill pill--sm">club</span>
+          <h3>[Club or society]</h3>
+          <p>[What you do there, in one or two lines.]</p>
+        </article>
+        <article class="card">
+          <span class="pill pill--sm">volunteering</span>
+          <h3>[Volunteering]</h3>
+          <p>[Where, when, what changed because you showed up.]</p>
+        </article>
+        <article class="card">
+          <span class="pill pill--sm">competition</span>
+          <h3>[Olympiad / hackathon / sport]</h3>
+          <p>[Result or what you learned.]</p>
+        </article>
+      </div>
+
+      <!-- ===== now ===== -->
+      <h2 class="section-title" id="now" data-outline="Now">Currently</h2>
+      <dl class="now-list">
+        <dt>learning</dt>
+        <dd>[...]</dd>
+        <dt>listening to</dt>
+        <dd>[...]</dd>
+        <dt>reading</dt>
+        <dd>[...]</dd>
+        <dt>wearing</dt>
+        <dd>[mostly black, obviously]</dd>
+      </dl>
+
+      <aside class="callout">
+        <svg class="icon" aria-hidden="true"><use href="#i-skull" /></svg>
+        <div>
+          <h3>Prefer to play?</h3>
+          <p>The same résumé, as a tiny dungeon crawl. Collect relics, ring the bell.</p>
+        </div>
+        <a class="btn btn--coral" href="crypt.html">Enter the crypt</a>
+      </aside>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/sprite.js"></script>
+    <script src="js/ornaments.js"></script>
+    <script src="js/shell.js"></script>
+  </body>
+</html>
