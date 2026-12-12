@@ -227,6 +227,23 @@
   color: var(--cream);
   text-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
 }
+/* КАДУЦЕЙ: metal logo drawn by tools/make-logo.py */
+.hero__logo {
+  display: block;
+  width: min(100%, 640px);
+  height: auto;
+  margin: -18px 0 -46px -56px;
+  filter: drop-shadow(0 0 22px rgba(255, 142, 116, 0.28));
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .hero__script {
   margin: 22px 0 0;
   font-family: var(--font-script);

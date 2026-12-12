@@ -139,7 +139,6 @@
   filter: none;
   transform: none;
 }
-.hero__name.in,
 .page-title.in {
   text-shadow: 0 0 40px rgba(255, 142, 116, 0.25);
 }
