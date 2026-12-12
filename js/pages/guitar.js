@@ -23,7 +23,7 @@
   const ACHIEVEMENTS = [
     { id: "first", name: "First strum", desc: "Strum anything at all" },
     { id: "clean", name: "By ear", desc: "Break a seal without a hint" },
-    { id: "setlist", name: "Full setlist", desc: "Break all five seals" },
+    { id: "setlist", name: "Full setlist", desc: "Break all four seals" },
     { id: "encore", name: "Encore", desc: "Play the final progression" },
     { id: "calloused", name: "Calloused", desc: "Sound 150 strings" },
   ];
@@ -320,7 +320,7 @@
   /* ---------- boot ---------- */
   function intro() {
     if (!st.unlocked.length) {
-      print("Five seals lie along this string. Each one breaks to a single chord.", "dim");
+      print("Four seals lie along this string. Each one breaks to a single chord.", "dim");
       print("Click the neck to place fingers, ○ by the nut mutes a string. Strum over the pickups or press <kbd>Space</kbd>. Tuners pluck single strings.", "dim");
     } else {
       print(`Welcome back. ${st.unlocked.length}/${SECTIONS.length} seals broken.`, "dim");

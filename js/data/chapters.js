@@ -87,15 +87,6 @@ window.CHAPTERS = [
     link: { label: "Source on GitHub", href: "REPO" },
   },
   {
-    kind: "list",
-    title: "Activities",
-    tag: "about.md",
-    items: [
-      { label: "[Club]", detail: "[Your role in a club or society.]" },
-      { label: "[Volunteering]", detail: "[Where, and what you did.]" },
-    ],
-  },
-  {
     kind: "links",
     title: "Find me",
     tag: "end of string",

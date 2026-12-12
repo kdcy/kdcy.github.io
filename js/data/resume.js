@@ -67,16 +67,6 @@ window.RESUME = {
         { label: "This website", detail: "A VS Code-shaped site in charcoal, cream and coral, with a cursed guitar inside.", href: "projects.html#project-4" },
       ],
     },
-    {
-      id: "activities",
-      title: "Activities",
-      seal: "Seal of Deeds",
-      chord: "D",
-      entries: [
-        { label: "[Club]", detail: "[Your role in a club or society.]" },
-        { label: "[Volunteering]", detail: "[Where, and what you did.]" },
-      ],
-    },
   ],
 
   /* unlocked after every seal is broken: play these chords in order */
