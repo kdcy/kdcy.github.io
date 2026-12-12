@@ -23,7 +23,6 @@ window.Effects = (function () {
     ".project",
     ".frontmatter",
     ".trail",
-    ".guitar__deck",
   ].join(",");
   const BLUR_WORDS = ".page-title, .hero__name, .section-title, .project h2";
   const GLASS = ".quote-card, .card, .project__media, .callout, .stop__card, .term";

@@ -127,7 +127,7 @@
   }
 
   /* ---------- the guitar ---------- */
-  const guitar = GuitarView(root.querySelector(".instrument"), { name: S.name });
+  const guitar = GuitarView(root.querySelector(".instrument"));
 
   function renderBoard() {
     guitar.render(frets, hint);

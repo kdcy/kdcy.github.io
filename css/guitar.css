@@ -358,7 +358,7 @@ kbd {
 .instrument {
   position: relative;
   min-width: 860px;
-  aspect-ratio: 1000 / 360;
+  aspect-ratio: 1000 / 290;
   user-select: none;
 }
 .inst__svg {
@@ -367,13 +367,17 @@ kbd {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
 }
 .inst__logo {
   font-family: var(--font-script);
-  font-size: 30px;
-  fill: #e6d8bb;
+  font-size: 29px;
+  font-weight: 700;
+  fill: url(#chrome-h);
+  stroke: #e9e9e6;
+  stroke-width: 0.6;
+  paint-order: stroke;
   text-anchor: middle;
+  letter-spacing: 0.02em;
 }
 .inst__cross {
   color: #e6dcc6;
@@ -382,39 +386,66 @@ kbd {
   color: #3a3a3a;
 }
 
+/* the guitar is a shadow; only the strings are drawn */
+.inst__art {
+  opacity: 0.92;
+}
+.g-fret {
+  stroke: rgba(243, 239, 232, 0.13);
+  stroke-width: 1.2;
+}
+.g-nut {
+  stroke: rgba(243, 239, 232, 0.3);
+  stroke-width: 3;
+}
+.g-dot {
+  fill: rgba(243, 239, 232, 0.16);
+}
+
 /* strings */
 .s__line {
-  stroke: #dcdad4;
+  stroke: #8a837c;
   stroke-linecap: round;
+  transition: stroke 0.3s;
 }
 .s__wind {
   stroke: rgba(0, 0, 0, 0.35);
   stroke-dasharray: 0.8 1.6;
 }
+.s__lit {
+  stroke: var(--coral);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(255, 142, 116, 0.85));
+  transition: x2 0.25s ease;
+}
+.s.is-pressed .s__head {
+  stroke: #5e5853;
+}
 .s {
   transform-box: fill-box;
 }
 .s.is-muted {
-  opacity: 0.35;
+  opacity: 0.3;
 }
 .s.is-ringing {
   animation: vibrate 0.9s ease-out;
 }
-.s.is-ringing .s__line {
+.s.is-ringing .s__line,
+.s.is-ringing .s__lit {
   animation: flash 0.9s ease-out;
 }
 @keyframes vibrate {
-  8% { transform: translateY(-1.6px); }
-  16% { transform: translateY(1.6px); }
-  24% { transform: translateY(-1.2px); }
-  32% { transform: translateY(1.2px); }
-  44% { transform: translateY(-0.8px); }
-  56% { transform: translateY(0.8px); }
-  72% { transform: translateY(-0.4px); }
+  8% { transform: translateY(-1.4px); }
+  16% { transform: translateY(1.4px); }
+  24% { transform: translateY(-1px); }
+  32% { transform: translateY(1px); }
+  44% { transform: translateY(-0.6px); }
+  56% { transform: translateY(0.6px); }
+  72% { transform: translateY(-0.3px); }
   100% { transform: none; }
 }
 @keyframes flash {
-  0%, 30% { stroke: var(--coral); }
+  0%, 30% { stroke: #ffd2c6; }
 }
 
 /* clickable layer */
