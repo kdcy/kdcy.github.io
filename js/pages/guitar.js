@@ -1,5 +1,5 @@
 /* ==========================================================
-   Six Strings — a playable résumé.
+   GuitarMaster: the game. A playable résumé, separate from Home.
    The résumé lies along one guitar string. Each stop is sealed
    by a chord: fret it, strum, and the string carries you on to
    the next stop. The last stop is an encore progression.

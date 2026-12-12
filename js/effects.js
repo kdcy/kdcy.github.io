@@ -7,14 +7,8 @@
 window.Effects = (function () {
   const REVEAL = [
     ".lede",
-    ".hero__photo",
-    ".hero__logo",
-    ".hero__text > *:not(h1)",
-    ".wrapped > *",
-    ".wrapped__right > *",
-    ".summary-box",
-    ".btn-row",
-    ".card-footer",
+    ".home-head",
+    ".page > .btn-row",
     ".prose > *",
     ".timeline li",
     ".chips",
@@ -26,7 +20,7 @@ window.Effects = (function () {
     ".trail",
   ].join(",");
   const BLUR_WORDS = ".page-title, .section-title, .project h2";
-  const GLASS = ".quote-card, .card, .project__media, .callout, .stop__card, .term";
+  const GLASS = ".card, .project__media, .callout, .stop__card, .term";
 
   /* split a heading into words that blur in one after another */
   function splitWords(el) {

@@ -114,7 +114,35 @@
 }
 .titlebar__right {
   display: flex;
+  align-items: center;
   height: 100%;
+}
+/* the game gets its own launcher at the top, like a Run button */
+.run-game {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  margin-right: 10px;
+  padding: 0 10px 0 8px;
+  border-radius: 5px;
+  background: var(--coral);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.run-game .icon {
+  width: 14px;
+  height: 14px;
+}
+.run-game:hover,
+.run-game.is-active {
+  box-shadow: 0 0 16px rgba(255, 142, 116, 0.6);
+}
+.run-game.is-active {
+  background: var(--cream);
 }
 .win-btn {
   display: grid;
@@ -618,7 +646,8 @@ a.sb:hover {
   }
   .activitybar,
   .menubar,
-  .titlebar__right,
+  .win-btn,
+  .run-game span,
   .command-center kbd,
   .sb--hide-sm,
   .breadcrumbs {

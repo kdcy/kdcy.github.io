@@ -43,8 +43,9 @@
       <button class="command-center" data-action="palette" aria-label="Search pages (Ctrl+P)">
         ${icon("search")}<span>${S.repoName}</span><kbd>Ctrl P</kbd>
       </button>
-      <div class="titlebar__right" aria-hidden="true">
-        <span class="win-btn">&#x2500;</span><span class="win-btn">&#x25A2;</span><span class="win-btn win-btn--close">&#x2715;</span>
+      <div class="titlebar__right">
+        <a class="run-game ${page.id === "guitar" ? "is-active" : ""}" href="guitar.html" title="Run GuitarMaster.exe">${icon("guitar")}<span>GuitarMaster</span></a>
+        <span class="win-btn" aria-hidden="true">&#x2500;</span><span class="win-btn" aria-hidden="true">&#x25A2;</span><span class="win-btn win-btn--close" aria-hidden="true">&#x2715;</span>
       </div>
     </header>`;
 
@@ -54,7 +55,7 @@
       <button class="act ${page.id !== "guitar" ? "is-active" : ""}" data-action="sidebar" title="Explorer (Ctrl+B)" aria-label="Toggle explorer">${icon("files")}</button>
       <button class="act" data-action="palette" title="Search (Ctrl+P)" aria-label="Search pages">${icon("search")}</button>
       <a class="act" href="${S.repoUrl}/commits" target="_blank" rel="noopener" title="Source control — commit history" aria-label="Commit history on GitHub">${icon("branch")}</a>
-      <a class="act ${page.id === "guitar" ? "is-active" : ""}" href="guitar.html" title="Six Strings — playable résumé" aria-label="Play the guitar résumé game">${icon("guitar")}</a>
+      <a class="act ${page.id === "guitar" ? "is-active" : ""}" href="guitar.html" title="GuitarMaster: the game" aria-label="Play GuitarMaster">${icon("guitar")}</a>
       <span class="act-spacer"></span>
       <a class="act" href="${S.repoUrl}" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="GitHub repository">${icon("github")}</a>
     </nav>`;
@@ -206,7 +207,7 @@
     mmScale = Math.min(0.12, mm.clientHeight / pageEl.scrollHeight);
     const top0 = pageEl.getBoundingClientRect().top;
     const left0 = pageEl.getBoundingClientRect().left;
-    const bars = [...pageEl.querySelectorAll("h1,h2,h3,p,li,img,figcaption,.stat,blockquote,dt")]
+    const bars = [...pageEl.querySelectorAll("h1,h2,h3,p,li,img,figcaption,blockquote,dt")]
       .filter((el) => el.offsetParent)
       .map((el) => {
         const r = el.getBoundingClientRect();

@@ -1,30 +1,60 @@
 /* ==========================================================
-   Home page — live GitHub numbers + current year on the badge
+   Home: the whole résumé along one string, every chapter open.
+   Content: js/data/chapters.js · Trail: js/lib/string-trail.js
+   Browse with the arrows, mouse wheel, swipe or ←/→ keys.
    ========================================================== */
 (function () {
-  const year = String(new Date().getFullYear());
-  const badge = document.querySelector(".year-badge");
-  if (badge) {
-    badge.textContent = year;
-    badge.dataset.text = year;
-  }
-  const yearNow = document.getElementById("year-now");
-  if (yearNow) yearNow.textContent = year;
+  const el = document.querySelector(".trail");
+  if (!el) return;
+  const pad = (n) => String(n).padStart(2, "0");
+  const url = (href) => (href === "GITHUB" ? SITE.githubUrl : href === "REPO" ? SITE.repoUrl : href);
+  const ext = (href) => (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "");
 
-  /* Public GitHub profile stats (no login needed, 60 requests/hour). */
-  const slots = document.querySelectorAll("[data-gh]");
-  if (!slots.length || SITE.githubUser === "yourusername") return;
+  const head = (c, i) => `
+    <div class="stop__head"><span class="stop__num">${pad(i + 1)}</span><span class="chord-badge chord-badge--tag">${c.tag}</span></div>
+    <h2 class="stop__title">${c.title}</h2>`;
 
-  const cacheKey = "gh-user-" + SITE.githubUser;
-  const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
-  const fill = (data) => slots.forEach((el) => (el.textContent = data[el.dataset.gh] ?? "—"));
+  const body = {
+    intro: (c) => `
+      <div class="chapter chapter--media">
+        <div class="chapter__photo"><img src="${c.photo}" alt="Photo of ${SITE.name}" width="400" height="400" /></div>
+        <div>${c.lines.map((l) => `<p>${l}</p>`).join("")}</div>
+      </div>`,
+    list: (c) => `
+      <ul class="stop__body">${c.items.map((it) => `<li><b>${it.label}</b>${it.detail}</li>`).join("")}</ul>`,
+    project: (c) => `
+      <div class="chapter chapter--media">
+        <figure class="chapter__shot"><img src="${c.image}" alt="${c.title}" width="800" height="500" loading="lazy" /></figure>
+        <div>
+          <p>${c.text}</p>
+          <dl class="chapter__facts">${c.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+          <a class="btn btn--sm" href="${url(c.link.href)}"${ext(url(c.link.href))}>${c.link.label}</a>
+        </div>
+      </div>`,
+    links: (c) => `
+      <p class="chapter__lede">${c.text}</p>
+      <div class="btn-row">${c.links
+        .map((l) => `<a class="btn btn--sm${l.coral ? " btn--coral" : ""}" href="${url(l.href)}"${ext(url(l.href))}>${l.label}</a>`)
+        .join("")}</div>`,
+  };
 
-  if (cached) return fill(cached);
-  fetch(`https://api.github.com/users/${SITE.githubUser}`)
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((data) => {
-      sessionStorage.setItem(cacheKey, JSON.stringify(data));
-      fill(data);
-    })
-    .catch(() => {}); // keep the dash if GitHub is unreachable
+  const stops = CHAPTERS.map((c, i) => ({ id: "ch-" + i, html: head(c, i) + body[c.kind](c) }));
+  const done = stops.map(() => "done");
+  let trail = null;
+  trail = StringTrail(el, stops, {
+    onView: (i) => {
+      if (!trail) return;
+      trail.update(done, i); // the pick and the coral follow you
+      trail.vibrate(0.25);
+      document.querySelector("[data-chapter]").textContent = `${pad(i + 1)} / ${pad(stops.length)} · ${CHAPTERS[i].title}`;
+    },
+  });
+  trail.update(done, 0);
+  trail.view(0, false);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea") || !document.querySelector(".palette").hidden) return;
+    if (e.key === "ArrowRight") trail.view(trail.viewing + 1);
+    else if (e.key === "ArrowLeft") trail.view(trail.viewing - 1);
+  });
 })();

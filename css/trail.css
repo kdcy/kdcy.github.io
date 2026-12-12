@@ -1,0 +1,315 @@
+/* ==========================================================
+   Trail: content laid along one guitar string that moves left.
+   Used by Home (all chapters open) and GuitarMaster (sealed).
+   Markup comes from js/lib/string-trail.js.
+   ========================================================== */
+.trail {
+  position: relative;
+  height: 690px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  /* string fades into the dark at both ends */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.trail__track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.trail__svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.trail__wire {
+  fill: none;
+  stroke: url(#wire-g);
+  stroke-width: 3.4;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.7));
+}
+.trail__winding {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 3.4;
+  stroke-dasharray: 1 2.4;
+}
+.trail__played {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3.6;
+  filter: drop-shadow(0 0 6px rgba(255, 142, 116, 0.55));
+}
+
+.stop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+}
+/* drip line from the string to the card */
+.stop::before {
+  content: "";
+  position: absolute;
+  left: -0.75px;
+  width: 1.5px;
+  height: 52px;
+  background: var(--line-strong);
+}
+.stop::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.stop--up::before { bottom: 50%; }
+.stop--up::after { bottom: calc(50% + 50px); }
+.stop--down::before { top: 50%; }
+.stop--down::after { top: calc(50% + 50px); }
+.stop.is-done::before,
+.stop.is-done::after,
+.stop.is-current::before,
+.stop.is-current::after {
+  background: var(--coral);
+}
+
+.stop__node {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 2;
+  width: 34px;
+  height: 44px;
+  transform: translate(-50%, -42%);
+  color: var(--muted);
+}
+.stop__cross {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 0 #000);
+}
+.stop.is-done .stop__node {
+  color: var(--coral);
+}
+.stop.is-current .stop__node {
+  color: var(--cream);
+  animation: glow 1.8s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255, 142, 116, 0.9));
+  }
+}
+
+.stop__card {
+  position: absolute;
+  left: -260px;
+  width: 520px;
+  padding: 16px 22px 14px;
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.4s, opacity 0.4s, transform 0.4s;
+}
+.stop--up .stop__card {
+  bottom: calc(50% + 58px);
+}
+.stop--down .stop__card {
+  top: calc(50% + 58px);
+}
+.stop:not(.is-viewed) .stop__card {
+  opacity: 0.45;
+  transform: scale(0.94);
+}
+.stop.is-current .stop__card {
+  border-color: var(--cream-dim);
+}
+.stop.is-done .stop__card {
+  border-color: var(--coral);
+}
+.stop__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stop__num {
+  font-family: var(--font-gothic);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--coral);
+}
+.chord-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1.5px solid var(--coral);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--coral);
+}
+.chord-badge.is-played,
+.stop.is-done .stop__head .chord-badge {
+  background: var(--coral);
+  color: var(--ink);
+}
+.stop__title {
+  margin: 8px 0 2px;
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+}
+.stop__seal {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.stop__body {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--cream-dim);
+  transition: filter 0.9s ease, opacity 0.9s ease;
+}
+.stop__body p {
+  margin: 0 0 6px;
+  grid-column: 1 / -1;
+}
+.stop__body .tk {
+  justify-self: start;
+}
+.stop__body li b {
+  display: block;
+  color: var(--cream);
+  font-size: 14.5px;
+}
+.stop__body li a,
+.stop__body a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stop__lock {
+  display: none;
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--coral);
+}
+/* sealed: the text is there, but blurred like a smudged print */
+.stop:not(.is-done) .stop__body {
+  filter: blur(6px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+.stop:not(.is-done) .stop__lock {
+  display: block;
+}
+.progression {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.progression .arrow {
+  color: var(--muted);
+}
+
+/* the pick that marks where you are */
+.pick {
+  position: absolute;
+  top: calc(50% - 74px);
+  z-index: 3;
+  width: 30px;
+  height: 35px;
+  margin-left: -15px;
+  transition: left 1.1s cubic-bezier(0.65, 0, 0.25, 1);
+  animation: bob 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.pick svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+}
+.pick path {
+  fill: var(--coral);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.pick use {
+  color: var(--ink);
+}
+.pick.is-bouncing svg {
+  animation: twang 0.45s ease-out;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes twang {
+  30% {
+    transform: rotate(-14deg) translateY(6px);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+}
+
+.trail__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--cream);
+}
+.trail__nav--prev { left: 10px; }
+.trail__nav--next { right: 10px; }
+.trail__nav:hover:not(:disabled) {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.trail__nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+
+@media (max-width: 700px) {
+  .trail {
+    height: 600px;
+  }
+  .stop__card {
+    left: -140px;
+    width: 280px;
+  }
+  .stop__body {
+    grid-template-columns: 1fr;
+  }
+}
