@@ -23,7 +23,7 @@
     readme: ["i", "readme"],
   };
   function badge(type) {
-    if (type === "exe") return icon("skull", "ft ft--exe");
+    if (type === "exe") return icon("guitar", "ft ft--exe");
     if (type === "folder") return icon("folder", "ft ft--folder");
     const [txt, cls] = BADGES[type] || ["•", "md"];
     return `<span class="ft ft--${cls}" aria-hidden="true">${txt}</span>`;
@@ -51,10 +51,10 @@
   /* ---------- activity bar ---------- */
   const activity = `
     <nav class="activitybar" aria-label="Activity bar">
-      <button class="act ${page.id !== "crypt" ? "is-active" : ""}" data-action="sidebar" title="Explorer (Ctrl+B)" aria-label="Toggle explorer">${icon("files")}</button>
+      <button class="act ${page.id !== "guitar" ? "is-active" : ""}" data-action="sidebar" title="Explorer (Ctrl+B)" aria-label="Toggle explorer">${icon("files")}</button>
       <button class="act" data-action="palette" title="Search (Ctrl+P)" aria-label="Search pages">${icon("search")}</button>
       <a class="act" href="${S.repoUrl}/commits" target="_blank" rel="noopener" title="Source control — commit history" aria-label="Commit history on GitHub">${icon("branch")}</a>
-      <a class="act ${page.id === "crypt" ? "is-active" : ""}" href="crypt.html" title="The Crypt — playable résumé" aria-label="Play the résumé game">${icon("skull")}</a>
+      <a class="act ${page.id === "guitar" ? "is-active" : ""}" href="guitar.html" title="Six Strings — playable résumé" aria-label="Play the guitar résumé game">${icon("guitar")}</a>
       <span class="act-spacer"></span>
       <a class="act" href="${S.repoUrl}" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="GitHub repository">${icon("github")}</a>
     </nav>`;
@@ -136,12 +136,12 @@
     </footer>`;
 
   /* ---------- status bar ---------- */
-  const relics = JSON.parse(localStorage.getItem("crypt-save") || "{}").inventory || [];
+  const chords = JSON.parse(localStorage.getItem("guitar-save") || "{}").unlocked || [];
   const status = `
     <div class="statusbar" role="status">
       <a class="sb" href="${S.repoUrl}" target="_blank" rel="noopener">${icon("branch")} main</a>
       <span class="sb sb--hide-sm">&#x2297; 0 &nbsp;&#x26A0; 0</span>
-      <a class="sb sb--hide-sm" href="crypt.html">${icon("orn-cross")} relics <span id="sb-relics">${relics.length}</span></a>
+      <a class="sb sb--hide-sm" href="guitar.html">${icon("guitar")} chords <span id="sb-chords">${chords.length}</span></a>
       <span class="sb-spacer"></span>
       <span class="sb" id="sb-pos">Ln 1, Col 1</span>
       <span class="sb sb--hide-sm">Spaces: 2</span>
@@ -162,8 +162,7 @@
   /* ---------- assemble ---------- */
   const ide = document.createElement("div");
   ide.className = "ide";
-  if (localStorage.getItem("sidebar-hidden") === "1" && page.id !== "crypt") ide.classList.add("sidebar-hidden");
-  if (page.id === "crypt") ide.classList.add("sidebar-hidden");
+  if (localStorage.getItem("sidebar-hidden") === "1" || page.id === "guitar") ide.classList.add("sidebar-hidden");
   ide.innerHTML = `
     ${titlebar}${activity}${sidebar}
     <section class="editor">

@@ -28,7 +28,7 @@ window.SITE = {
         { file: "04-this-website.css", href: "projects.html#project-4", type: "css" },
       ],
     },
-    { id: "crypt", file: "crypt.exe", href: "crypt.html", label: "Crypt", type: "exe", lang: "Game" },
+    { id: "guitar", file: "six-strings.exe", href: "guitar.html", label: "Guitar", type: "exe", lang: "Game" },
   ],
 };
 

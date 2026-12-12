@@ -1,95 +1,89 @@
 /* ==========================================================
-   Résumé data for the Crypt game (crypt.html).
-   Each room = one section of your résumé. Each item = one entry.
-   EDIT the `label`, `tag` and `detail` fields with your real info.
-   `name` is the one word players type: "take quill".
-   Map coordinates: x = column (0-2), y = row (0 = top).
+   Résumé data for the guitar game (guitar.html).
+
+   Each section is sealed by a chord. Fret that chord on the
+   fretboard and strum to break the seal and reveal the entries.
+   After every seal is broken, the encore asks for a progression.
+
+   Chord shapes list frets from the LOW E string to the HIGH e string.
+   0 = open string, "x" = muted, 1-5 = fret number.
+   EDIT the `entries` with your real info (keep it in your own words).
    ========================================================== */
+window.CHORDS = {
+  Em: [0, 2, 2, 0, 0, 0],
+  Am: ["x", 0, 2, 2, 1, 0],
+  C: ["x", 3, 2, 0, 1, 0],
+  G: [3, 2, 0, 0, 0, 3],
+  D: ["x", "x", 0, 2, 3, 2],
+  E: [0, 2, 2, 1, 0, 0],
+  A: ["x", 0, 2, 2, 2, 0],
+  Dm: ["x", "x", 0, 2, 3, 1],
+};
+
 window.RESUME = {
-  playerClass: "Information Systems initiate", // TODO: your title
+  playerClass: "Six-string initiate", // TODO: your title
 
-  rooms: {
-    gate: {
-      name: "The Iron Gate",
-      section: "Start",
-      x: 1,
-      y: 2,
-      exits: { n: "nave" },
-      text:
-        "Rain on black iron. Behind the gate a cathedral leans into the fog. Every room inside holds a piece of who I am.",
-      items: [],
-    },
-
-    nave: {
-      name: "The Nave",
-      section: "Education",
-      x: 1,
-      y: 1,
-      exits: { s: "gate", n: "tower", w: "catacombs", e: "reliquary" },
-      text: "Long pews, cold candles. On the altar lie the records of where I studied.",
-      items: [
-        { id: "seal", name: "seal", label: "Wax Seal of [University]", tag: "education", detail: "[Degree / major], 2025 — now. [Favourite course or something you're proud of.]" },
-        { id: "diploma", name: "diploma", label: "Rolled Diploma", tag: "education", detail: "[High school name], [years]. [One line about it.]" },
+  sections: [
+    {
+      id: "background",
+      title: "Background",
+      seal: "Seal of Origins",
+      chord: "Em",
+      entries: [
+        { label: "Where I'm from", detail: "[City, country — one line about growing up there.]" },
+        { label: "How I got into tech", detail: "[The moment that started it.]" },
       ],
     },
-
-    reliquary: {
-      name: "The Reliquary",
-      section: "Skills",
-      x: 2,
-      y: 1,
-      exits: { w: "nave" },
-      text: "Glass cases line the walls. Each relic is a skill I've earned the hard way.",
-      items: [
-        { id: "quill", name: "quill", label: "Quill of HTML", tag: "skill", detail: "[How well you know it and where you used it.]" },
-        { id: "ink", name: "ink", label: "Vial of CSS", tag: "skill", detail: "[e.g. built this whole gothic theme by hand.]" },
-        { id: "dagger", name: "dagger", label: "JavaScript Dagger", tag: "skill", detail: "[e.g. wrote the game you're playing.]" },
-        { id: "lantern", name: "lantern", label: "Lantern of Git", tag: "skill", detail: "[add, commit, push — and the time it saved you.]" },
-        { id: "chalice", name: "chalice", label: "[Another skill] Chalice", tag: "skill", detail: "[Python? Arduino? A language you speak?]" },
+    {
+      id: "education",
+      title: "Education",
+      seal: "Seal of the Scholar",
+      chord: "Am",
+      entries: [
+        { label: "[University]", detail: "[Degree / major], 2025 — now. [Favourite course.]" },
+        { label: "[High school]", detail: "[Years]. [One line about it.]" },
       ],
     },
-
-    catacombs: {
-      name: "The Catacombs",
-      section: "Projects",
-      x: 0,
-      y: 1,
-      exits: { e: "nave", n: "scriptorium" },
-      text: "Bones, dust, and the remains of past projects. Something metal glints in an alcove.",
-      items: [
-        { id: "tablet", name: "tablet", label: "Stone Tablet — Project 1", tag: "project", detail: "[One-line summary of Project 1.] See projects.html#project-1" },
-        { id: "hourglass", name: "hourglass", label: "Hourglass — Hour of Code", tag: "project", detail: "[One-line summary of your Hour of Code project.]" },
-        { id: "automaton", name: "automaton", label: "Brass Automaton — Robotics", tag: "project", detail: "[One-line summary of the robot.]" },
-        { id: "mirror", name: "mirror", label: "Black Mirror — this website", tag: "project", detail: "A VS Code-shaped site in charcoal, cream and coral. You're inside it." },
-        { id: "key", name: "key", label: "Rusted Iron Key", tag: "key", kind: "key", detail: "Heavy, old, shaped for a tower door." },
+    {
+      id: "skills",
+      title: "Skills",
+      seal: "Seal of the Craft",
+      chord: "C",
+      entries: [
+        { label: "HTML & CSS", detail: "[e.g. built this whole gothic theme by hand.]" },
+        { label: "JavaScript", detail: "[e.g. wrote the guitar you're playing right now.]" },
+        { label: "Git & GitHub", detail: "[add, commit, push — and what it saved you from.]" },
+        { label: "Guitar", detail: "[How long you've played, what you play.]" },
       ],
     },
-
-    scriptorium: {
-      name: "The Scriptorium",
-      section: "Activities",
-      x: 0,
-      y: 0,
-      exits: { s: "catacombs", e: "tower" },
-      text: "Desks stacked with letters and ribbons — everything I've done outside class.",
-      items: [
-        { id: "banner", name: "banner", label: "Torn Banner — [Club]", tag: "activity", detail: "[Your role in a club or society.]" },
-        { id: "candle", name: "candle", label: "Votive Candle — [Volunteering]", tag: "activity", detail: "[Where you volunteered and what you did.]" },
-        { id: "medal", name: "medal", label: "Tarnished Medal — [Competition]", tag: "activity", detail: "[Olympiad, hackathon, sport — and the result.]" },
+    {
+      id: "projects",
+      title: "Projects",
+      seal: "Seal of Works",
+      chord: "G",
+      entries: [
+        { label: "Project 1", detail: "[One-line summary.]", href: "projects.html#project-1" },
+        { label: "Hour of Code", detail: "[One-line summary.]", href: "projects.html#project-2" },
+        { label: "Robotics", detail: "[One-line summary.]", href: "projects.html#project-3" },
+        { label: "This website", detail: "A VS Code-shaped site in charcoal, cream and coral, with a cursed guitar inside.", href: "projects.html#project-4" },
       ],
     },
-
-    tower: {
-      name: "The Bell Tower",
-      section: "Contact",
-      x: 1,
-      y: 0,
-      exits: { s: "nave", w: "scriptorium" },
-      locked: true,
-      key: "key",
-      bell: true,
-      text: "Wind howls through the arches. A great bronze bell hangs above you, waiting.",
-      items: [],
+    {
+      id: "activities",
+      title: "Activities",
+      seal: "Seal of Deeds",
+      chord: "D",
+      entries: [
+        { label: "[Club]", detail: "[Your role in a club or society.]" },
+        { label: "[Volunteering]", detail: "[Where, and what you did.]" },
+      ],
     },
+  ],
+
+  /* unlocked after every seal is broken: play these chords in order */
+  encore: {
+    title: "Encore",
+    progression: ["Em", "C", "G", "D"],
+    text: "The last seal falls. The strings keep ringing long after you stop.",
   },
 };

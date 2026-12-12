@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guitar</title>
+    <meta name="description" content="A playable résumé: fret the right chord to break each seal." />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/shell.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/guitar.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(() => document.body.classList.add("shell-ready"), 2000);
+    </script>
+  </head>
+
+  <body data-page="guitar">
+    <main class="page page--guitar">
+      <header class="game-head">
+        <div>
+          <p class="comment">six-strings.exe — a playable résumé</p>
+          <h1 class="page-title">Six Strings</h1>
+        </div>
+        <p class="game-head__alt">
+          Walk the string: each chord breaks a seal on my résumé. Sound on.<br />
+          Rather read it plain? <a href="about.html">open about.md</a>
+        </p>
+      </header>
+
+      <div class="guitar">
+        <!-- ===== the trail: résumé stops laid along one string ===== -->
+        <section class="trail" aria-label="Résumé trail — use the arrows, scroll or swipe to move along the string"></section>
+
+        <div class="guitar__deck">
+          <!-- ===== the instrument ===== -->
+          <section class="stage" aria-label="Guitar">
+            <p class="stage__target" data-target></p>
+
+            <div class="instrument-wrap">
+              <div class="instrument"></div>
+            </div>
+
+            <div class="stage__controls">
+              <button type="button" class="btn btn--coral" data-action="strum">Strum <kbd>Space</kbd></button>
+              <button type="button" class="btn" data-action="hint">Hint <kbd>H</kbd></button>
+              <button type="button" class="btn" data-action="clear">Clear <kbd>C</kbd></button>
+              <button type="button" class="btn btn--quiet" data-action="sound"></button>
+              <p class="stage__held">holding <span data-held></span></p>
+            </div>
+          </section>
+
+          <!-- ===== stats + log ===== -->
+          <aside class="guitar__hud" aria-label="Player stats">
+            <section class="sheet">
+              <div class="sheet__lvl"><small>LV</small><strong data-hud="level">1</strong></div>
+              <div class="sheet__info">
+                <b data-site="name">Abubakar Aliev</b>
+                <div class="xpbar" aria-hidden="true"><span></span></div>
+                <small data-hud="xp">0 / 100 xp</small>
+              </div>
+              <dl class="sheet__nums">
+                <div><dt>seals</dt><dd data-hud="seals">0/5</dd></div>
+                <div><dt>strings sounded</dt><dd data-hud="plucks">0</dd></div>
+              </dl>
+            </section>
+
+            <div class="term">
+              <div class="term__tabs" aria-hidden="true">
+                <span class="is-active">Output</span><span class="term__shell">six-strings · log</span>
+              </div>
+              <div class="term__out" aria-live="polite"></div>
+            </div>
+
+            <section>
+              <h2 class="hud-title">Achievements</h2>
+              <ul class="achievements"></ul>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <div class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/sprite.js"></script>
+    <script src="js/ornaments.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data/resume.js"></script>
+    <script src="js/lib/guitar-synth.js"></script>
+    <script src="js/lib/string-trail.js"></script>
+    <script src="js/lib/guitar-view.js"></script>
+    <script src="js/pages/guitar.js"></script>
+  </body>
+</html>
