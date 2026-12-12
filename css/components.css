@@ -83,12 +83,16 @@
   font-size: clamp(34px, 4.6vw, 48px);
   scroll-margin-top: 24px;
 }
+/* a big coral // in front of every section title, like a code comment */
 .section-title::before {
-  content: "##";
+  content: "//";
   font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.12em;
   color: var(--coral);
+  text-shadow: 0 0 18px rgba(255, 142, 116, 0.45);
 }
 .mono {
   font-family: var(--font-mono);
