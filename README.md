@@ -1,10 +1,10 @@
-# yourusername.github.io
+# kdcy.github.io
 
 My personal website for **SITE 1101 – Principles of Information Systems** (Fall 2026).
 It looks like a VS Code window dressed in black: a gothic, distressed-print theme in charcoal,
 cream and coral. Hosted on GitHub Pages.
 
-**Live site:** https://yourusername.github.io
+**Live site:** https://kdcy.github.io
 
 ## Pages
 

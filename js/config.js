@@ -4,9 +4,9 @@
    tabs, links) is read from here.
    ========================================================== */
 window.SITE = {
-  name: "Your Name",            // TODO: your name
-  githubUser: "yourusername",   // TODO: your GitHub username
-  repoName: "yourusername.github.io", // TODO: repo name (or "SITE-1101")
+  name: "Abubakar Aliev",
+  githubUser: "kdcy",
+  repoName: "kdcy.github.io",
   linkedin: "",                 // optional, e.g. "https://www.linkedin.com/in/you"
   year: new Date().getFullYear(),
 
