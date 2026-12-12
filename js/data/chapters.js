@@ -54,7 +54,7 @@ window.CHAPTERS = [
     image: "assets/img/projects/project-1.jpg",
     video: "https://youtu.be/XF2Tkgxbxrs",
     text: "We worked on logic gates: NOT, AND and OR.",
-    facts: [["team", "Team 20"], ["when", "[month year]"]],
+    facts: [["team", "Team 20"], ["when", "October 2026"]],
     link: { label: "Watch on YouTube", href: "https://youtu.be/XF2Tkgxbxrs" },
   },
   {
@@ -64,7 +64,7 @@ window.CHAPTERS = [
     image: "assets/img/projects/hour-of-ai.jpg",
     video: "https://youtu.be/U7KrSY15t5w",
     text: "For Hour of AI we visited School No. 60 and taught 7th graders the principles behind algorithms and programming.",
-    facts: [["team", "Team 20"], ["when", "[month year]"]],
+    facts: [["team", "Team 20"], ["when", "November 2026"]],
     link: { label: "Watch on YouTube", href: "https://youtu.be/U7KrSY15t5w" },
   },
   {
@@ -74,7 +74,7 @@ window.CHAPTERS = [
     image: "assets/img/projects/robotics.jpg",
     video: "https://youtu.be/Fp0fmm4t4a4",
     text: "We had to code a program that makes our LEGO EV3 robot move along a taped path.",
-    facts: [["team", "Team 20"], ["when", "[month year]"]],
+    facts: [["team", "Team 20"], ["when", "November 2026"]],
     link: { label: "Watch on YouTube", href: "https://youtu.be/Fp0fmm4t4a4" },
   },
   {
