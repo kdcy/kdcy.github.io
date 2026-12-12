@@ -169,6 +169,7 @@
       <nav class="tabs" aria-label="Pages">${tabs}</nav>
       <div class="breadcrumbs">${crumbs}</div>
       <div class="editor__body">
+        <div class="glow" aria-hidden="true"><div class="glow__inner"><i></i><i></i><i></i><i></i></div></div>
         <div class="editor__scroll" id="scroll">
           <pre class="gutter" aria-hidden="true"></pre>
           <div class="editor__page" id="top"></div>
@@ -371,6 +372,7 @@
     paintMinimap();
   }
   Ornaments.render(ide);
+  if (window.Effects) Effects.init(ide.querySelector("#scroll"));
   new ResizeObserver(relayout).observe(pageEl);
   window.addEventListener("load", relayout);
 
