@@ -33,7 +33,7 @@
   --font-script: "Pinyon Script", "Segoe Script", cursive;
 
   /* ornate cross as a CSS mask (timeline bullets) */
-  --cross-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'><path d='M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z'/><path transform='rotate(-90 50 45)' d='M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z'/><path transform='rotate(90 50 45)' d='M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z'/><path d='M46.5 51V100Q40 101.5 37.5 110Q45.5 112 50 121Q54.5 112 62.5 110Q60 101.5 53.5 100V51Z'/><circle cx='50' cy='45' r='9'/></svg>");
+  --cross-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' shape-rendering='crispEdges'><path d='M30 0h40v10h-40zM40 10h20v10h-20zM40 20h20v10h-20zM0 30h10v10h-10zM40 30h20v10h-20zM90 30h10v10h-10zM0 40h100v10h-100zM0 50h100v10h-100zM0 60h10v10h-10zM40 60h20v10h-20zM90 60h10v10h-10zM40 70h20v10h-20zM40 80h20v10h-20zM40 90h20v10h-20zM40 100h20v10h-20zM30 110h40v10h-40zM20 120h60v10h-60z'/></svg>");
 
   /* sizing */
   --titlebar-h: 34px;

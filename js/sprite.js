@@ -34,19 +34,10 @@
   /* Ornate cross: flared arms with ball finials and an inset "enamel"
      channel, long lower arm. viewBox 100 x 130, centre at (50,45). */
   const CROSS =
-    '<symbol id="orn-cross" viewBox="0 0 100 130">' +
-    '<g id="orn-arm">' +
-    '<path fill="currentColor" d="M46.5 39V25Q40 23.5 37.5 15Q45.5 13 50 4Q54.5 13 62.5 15Q60 23.5 53.5 25V39Z"/>' +
-    '<path fill="#151515" opacity=".75" d="M48.6 37V23.6Q44 22 42.5 16.6Q47.6 15 50 9.5Q52.4 15 57.5 16.6Q56 22 51.4 23.6V37Z"/>' +
-    '<circle fill="currentColor" cx="50" cy="3" r="2.2"/><circle fill="currentColor" cx="36.8" cy="14.8" r="2.2"/><circle fill="currentColor" cx="63.2" cy="14.8" r="2.2"/>' +
-    "</g>" +
-    '<use href="#orn-arm" transform="rotate(-90 50 45)"/>' +
-    '<use href="#orn-arm" transform="rotate(90 50 45)"/>' +
-    '<path fill="currentColor" d="M46.5 51V100Q40 101.5 37.5 110Q45.5 112 50 121Q54.5 112 62.5 110Q60 101.5 53.5 100V51Z"/>' +
-    '<path fill="#151515" opacity=".75" d="M48.6 53V101.4Q44 103 42.5 108.4Q47.6 110 50 115.5Q52.4 110 57.5 108.4Q56 103 51.4 101.4V53Z"/>' +
-    '<circle fill="currentColor" cx="50" cy="122" r="2.2"/><circle fill="currentColor" cx="36.8" cy="110.2" r="2.2"/><circle fill="currentColor" cx="63.2" cy="110.2" r="2.2"/>' +
-    '<circle fill="currentColor" cx="50" cy="45" r="8.5"/><circle fill="#151515" cx="50" cy="45" r="6"/>' +
-    '<g fill="currentColor"><circle cx="50" cy="41.6" r="1.1"/><circle cx="50" cy="48.4" r="1.1"/><circle cx="46.6" cy="45" r="1.1"/><circle cx="53.4" cy="45" r="1.1"/><circle cx="50" cy="45" r="1.1"/></g>' +
+    '<symbol id="orn-cross" viewBox="0 0 100 130" shape-rendering="crispEdges">' +
+    '<path fill="currentColor" d="M30 0h40v10h-40zM40 10h20v10h-20zM40 20h20v10h-20zM0 30h10v10h-10zM40 30h20v10h-20zM90 30h10v10h-10zM0 40h100v10h-100zM0 50h100v10h-100zM0 60h10v10h-10zM40 60h20v10h-20zM90 60h10v10h-10zM40 70h20v10h-20zM40 80h20v10h-20zM40 90h20v10h-20zM40 100h20v10h-20zM30 110h40v10h-40zM20 120h60v10h-60z"/>' +
+    '<path fill="#000" opacity=".32" d="M60 0h10v10h-10zM50 10h10v10h-10zM50 20h10v10h-10zM90 30h10v10h-10zM0 50h40v10h-40zM80 50h20v10h-20zM0 60h10v10h-10zM90 60h10v10h-10zM50 70h10v10h-10zM50 80h10v10h-10zM50 90h10v10h-10zM50 100h10v10h-10zM60 110h10v10h-10zM70 120h10v10h-10z"/>' +
+    '<path fill="#151515" opacity=".8" d="M40 40h20v20h-20z"/><path fill="currentColor" d="M45 45h10v10h-10z"/>' +
     "</symbol>";
 
   let symbols = GITHUB + CROSS;
