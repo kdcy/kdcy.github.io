@@ -10,9 +10,9 @@ glass cards and a pill-shaped top menu. Hosted on GitHub Pages.
 
 | File | Page | What's on it |
 | --- | --- | --- |
-| `index.html` | Home | My name and the whole résumé along one string: photo + intro, background, education, skills, all four projects, links. Every chapter is open. |
+| `index.html` | Home | My name and the whole résumé along one string: photo + intro, background, education, skills, all three projects, links. Every chapter is open. |
 | `about.html` | About | Background, education timeline, skills, currently |
-| `projects.html` | Projects | Logic Gates, Hour of AI, Robotics, this website |
+| `projects.html` | Projects | Logic Gates, Hour of AI, Robotics |
 | `guitar.html` | GuitarMaster | **The game**, separate from the site: play guitar chords to unlock résumé sections. |
 
 ## Features

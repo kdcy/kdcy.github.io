@@ -78,15 +78,6 @@ window.CHAPTERS = [
     link: { label: "Watch on YouTube", href: "https://youtu.be/Fp0fmm4t4a4" },
   },
   {
-    kind: "project",
-    title: "This website",
-    tag: "Project 4",
-    image: "assets/img/projects/this-website.jpg",
-    text: "[Why the gothic look, what you'd add next.]",
-    facts: [["when", "December 2026"], ["built with", "HTML, CSS, JavaScript"]],
-    link: { label: "Source on GitHub", href: "REPO" },
-  },
-  {
     kind: "links",
     title: "Find me",
     tag: "Links",
