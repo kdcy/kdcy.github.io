@@ -11,7 +11,9 @@
 html,
 body {
   margin: 0;
-  height: 100%;
+}
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -21,10 +23,12 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow: hidden; /* the IDE shell scrolls, not the page */
+  min-height: 100vh;
+  /* near-black that warms toward the bottom; the glow drifts on top */
+  background: linear-gradient(180deg, #121111 0%, #1b1716 45%, #2a1d1a 100%) fixed;
 }
 
-/* hide the page for a moment while shell.js builds the IDE frame */
+/* hide the page for a moment while shell.js builds the layout */
 .js body:not(.shell-ready) {
   opacity: 0;
 }
@@ -87,7 +91,7 @@ button {
   color: var(--ink);
 }
 
-/* VS Code-ish scrollbars */
+/* thin dark scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;

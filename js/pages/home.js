@@ -1,7 +1,7 @@
 /* ==========================================================
    Home: the whole résumé along one string, every chapter open.
    Content: js/data/chapters.js · Trail: js/lib/string-trail.js
-   Browse with the arrows, mouse wheel, swipe or ←/→ keys.
+   Browse with the arrows, a sideways swipe or ←/→ keys.
    ========================================================== */
 (function () {
   const el = document.querySelector(".trail");
@@ -17,7 +17,7 @@
 
   const body = {
     intro: (c) => `
-      <div class="chapter chapter--media">
+      <div class="chapter chapter--media chapter--intro">
         <div class="chapter__photo"><img src="${c.photo}" alt="Photo of ${SITE.name}" width="480" height="600" /></div>
         <div>${c.lines.map((l) => `<p>${l}</p>`).join("")}</div>
       </div>`,
@@ -65,7 +65,7 @@
   decode(0);
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest?.("input, textarea") || !document.querySelector(".palette").hidden) return;
+    if (e.target.closest?.("input, textarea")) return;
     if (e.key === "ArrowRight") trail.view(trail.viewing + 1);
     else if (e.key === "ArrowLeft") trail.view(trail.viewing - 1);
   });

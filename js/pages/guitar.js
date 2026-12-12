@@ -291,7 +291,7 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea") || !document.querySelector(".palette").hidden) return;
+    if (e.target.closest?.("input, textarea")) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (/^[1-6]$/.test(k)) {

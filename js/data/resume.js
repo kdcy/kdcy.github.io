@@ -64,7 +64,7 @@ window.RESUME = {
         { label: "Logic Gates", detail: "NOT, AND and OR gates.", href: "projects.html#project-1" },
         { label: "Hour of AI", detail: "Taught 7th graders at School No. 60 the basics of algorithms and programming.", href: "projects.html#project-2" },
         { label: "Robotics", detail: "Coded a LEGO EV3 robot to follow a taped path.", href: "projects.html#project-3" },
-        { label: "This website", detail: "A VS Code-shaped site in charcoal, cream and coral, with a cursed guitar inside.", href: "projects.html#project-4" },
+        { label: "This website", detail: "A gothic site in charcoal, cream and coral, with a cursed guitar inside.", href: "projects.html#project-4" },
       ],
     },
   ],

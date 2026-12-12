@@ -1,8 +1,8 @@
 /* ==========================================================
-   Effects — the moving glow behind the editor, words that
+   Effects — the moving glow behind the page, words that
    blur in, blocks that fade up as you scroll, and a soft
    spotlight that follows the cursor across glass cards.
-   Called by shell.js once the IDE frame exists.
+   Called by shell.js once the page layout exists.
    ========================================================== */
 window.Effects = (function () {
   const REVEAL = [
@@ -16,11 +16,11 @@ window.Effects = (function () {
     ".now-list",
     ".callout",
     ".project",
-    ".frontmatter",
+    ".panel",
     ".trail",
   ].join(",");
   const BLUR_WORDS = ".page-title, .section-title, .project h2";
-  const GLASS = ".card, .project__media, .callout, .stop__card, .term";
+  const GLASS = ".card, .project__media, .callout, .stop__card, .term, .panel";
 
   /* split a heading into words that blur in one after another */
   function splitWords(el) {
@@ -47,8 +47,7 @@ window.Effects = (function () {
     walk(el);
   }
 
-  function init(scroll) {
-    const page = scroll.querySelector(".editor__page");
+  function init(page) {
 
     /* ---- blur-in headings + reveal blocks ---- */
     page.querySelectorAll(BLUR_WORDS).forEach(splitWords);
@@ -71,7 +70,7 @@ window.Effects = (function () {
             en.target.classList.add("in");
             io.unobserve(en.target);
           }),
-        { root: scroll, threshold: 0.12 }
+        { threshold: 0.12 }
       );
       targets.forEach((el) => io.observe(el));
     } else {
@@ -79,25 +78,24 @@ window.Effects = (function () {
     }
 
     /* ---- glow layer: drifts on its own, follows scroll + cursor a little ---- */
-    const glow = scroll.parentElement.querySelector(".glow__inner");
+    const glow = document.querySelector(".glow__inner");
     let mx = 0;
     let my = 0;
     let frame = 0;
     const paint = () => {
       frame = 0;
-      const y = scroll.scrollTop;
-      glow.style.transform = `translate3d(${mx * 30}px, ${my * 24 - y * 0.12}px, 0)`;
+      const y = Math.min(window.scrollY * 0.06, 140);
+      glow.style.transform = `translate3d(${mx * 30}px, ${my * 24 - y}px, 0)`;
     };
     const queue = () => frame || (frame = requestAnimationFrame(paint));
-    scroll.addEventListener("scroll", queue, { passive: true });
-    scroll.addEventListener("pointermove", (e) => {
-      const r = scroll.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - 0.5;
-      my = (e.clientY - r.top) / r.height - 0.5;
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("pointermove", (e) => {
+      mx = e.clientX / innerWidth - 0.5;
+      my = e.clientY / innerHeight - 0.5;
       queue();
 
       /* spotlight on the glass card under the cursor */
-      const card = e.target.closest(".glass");
+      const card = e.target.closest && e.target.closest(".glass");
       if (card) {
         const c = card.getBoundingClientRect();
         card.style.setProperty("--x", e.clientX - c.left + "px");

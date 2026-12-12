@@ -52,8 +52,9 @@
 }
 
 /* the home trail is a little taller: chapters carry pictures */
+/* tall enough that the biggest card (Hello) fits above the string */
 .trail--home {
-  height: clamp(700px, calc(100vh - 170px), 860px);
+  height: 860px;
 }
 
 /* ---- bigger chapter cards with a layered background ---- */
@@ -127,6 +128,9 @@
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 22px;
   align-items: start;
+}
+.chapter--intro {
+  grid-template-columns: 170px minmax(0, 1fr);
 }
 .chapter__photo,
 .chapter__shot {

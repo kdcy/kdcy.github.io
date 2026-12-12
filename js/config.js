@@ -1,34 +1,20 @@
 /* ==========================================================
    Site config — EDIT THIS FILE FIRST.
-   Everything the IDE frame shows (name, repo, explorer files,
-   tabs, links) is read from here.
+   The top menu, footer links and GitHub buttons read from here.
    ========================================================== */
 window.SITE = {
   name: "Abubakar Aliev",
   githubUser: "kdcy",
   repoName: "kdcy.github.io",
-  linkedin: "",                 // optional, e.g. "https://www.linkedin.com/in/you"
+  linkedin: "", // optional, e.g. "https://www.linkedin.com/in/you"
   year: new Date().getFullYear(),
 
-  /* Pages = explorer files = editor tabs. `file` is what shows in the IDE. */
+  /* the pages in the top menu, in order */
   pages: [
-    { id: "home", file: "index.html", href: "index.html", label: "Home", type: "html", lang: "HTML" },
-    { id: "about", file: "about.md", href: "about.html", label: "About", type: "md", lang: "Markdown" },
-    {
-      id: "projects",
-      file: "projects",
-      href: "projects.html",
-      label: "Projects",
-      type: "folder",
-      lang: "HTML",
-      children: [
-        { file: "01-logic-gates.html", href: "projects.html#project-1", type: "html" },
-        { file: "02-hour-of-ai.js", href: "projects.html#project-2", type: "js" },
-        { file: "03-robotics.ino", href: "projects.html#project-3", type: "ino" },
-        { file: "04-this-website.css", href: "projects.html#project-4", type: "css" },
-      ],
-    },
-    { id: "guitar", file: "GuitarMaster.exe", href: "guitar.html", label: "GuitarMaster", type: "exe", lang: "Game" },
+    { id: "home", href: "index.html", label: "Home" },
+    { id: "about", href: "about.html", label: "About" },
+    { id: "projects", href: "projects.html", label: "Projects" },
+    { id: "guitar", href: "guitar.html", label: "GuitarMaster" },
   ],
 };
 

@@ -2,24 +2,11 @@
    Effects — glowing background, blur-in text, glass cards
    ========================================================== */
 
-/* ---------- the glow behind the editor ----------
-   A near-black gradient that warms toward the bottom, with
-   big soft coral and cream clouds drifting slowly behind
+/* ---------- the glow behind the page ----------
+   Big soft coral and cream clouds drifting slowly behind
    the text. Grain from base.css sits on top. */
-.editor {
-  background: linear-gradient(180deg, #121111 0%, #1b1716 45%, #2a1d1a 100%);
-}
-.editor__body {
-  isolation: isolate;
-  overflow: hidden;
-}
-.editor__scroll,
-.minimap {
-  position: relative;
-  z-index: 1;
-}
 .glow {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;

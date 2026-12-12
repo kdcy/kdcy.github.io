@@ -11,7 +11,7 @@ window.CHAPTERS = [
   {
     kind: "intro",
     title: "Hello",
-    tag: "index.html",
+    tag: "Intro",
     photo: "assets/img/me.jpg",
     lines: [
       "Electrical & Electronics Engineering at ADA University.",
@@ -21,7 +21,7 @@ window.CHAPTERS = [
   {
     kind: "list",
     title: "Background",
-    tag: "about.md",
+    tag: "About",
     items: [
       { label: "Where I'm from", detail: "I'm Chechen but was born here in Baku, Azerbaijan. Grew up here, yet haven't learnt the language well." },
       { label: "How I got into tech", detail: "Got into tech after watching Formula 1 and the engineering behind it." },
@@ -30,7 +30,7 @@ window.CHAPTERS = [
   {
     kind: "list",
     title: "Education",
-    tag: "about.md",
+    tag: "About",
     items: [
       { label: "ADA University", detail: "Electrical & Electronics Engineering, undergraduate. Started this year, 1st year." },
       { label: "Favourite course", detail: "Public Speaking." },
@@ -40,7 +40,7 @@ window.CHAPTERS = [
   {
     kind: "list",
     title: "Skills",
-    tag: "about.md",
+    tag: "About",
     items: [
       { label: "Public speaking", detail: "A pretty good orator." },
       { label: "Drums", detail: "Amateur drums player." },
@@ -50,7 +50,7 @@ window.CHAPTERS = [
   {
     kind: "project",
     title: "Logic Gates",
-    tag: "projects/01",
+    tag: "Project 1",
     image: "assets/img/projects/project-1.jpg",
     video: "https://youtu.be/XF2Tkgxbxrs",
     text: "We worked on logic gates: NOT, AND and OR.",
@@ -60,7 +60,7 @@ window.CHAPTERS = [
   {
     kind: "project",
     title: "Hour of AI",
-    tag: "projects/02",
+    tag: "Project 2",
     image: "assets/img/projects/hour-of-ai.jpg",
     video: "https://youtu.be/U7KrSY15t5w",
     text: "For Hour of AI we visited School No. 60 and taught 7th graders the principles behind algorithms and programming.",
@@ -70,7 +70,7 @@ window.CHAPTERS = [
   {
     kind: "project",
     title: "Robotics",
-    tag: "projects/03",
+    tag: "Project 3",
     image: "assets/img/projects/robotics.jpg",
     video: "https://youtu.be/Fp0fmm4t4a4",
     text: "We had to code a program that makes our LEGO EV3 robot move along a taped path.",
@@ -80,22 +80,22 @@ window.CHAPTERS = [
   {
     kind: "project",
     title: "This website",
-    tag: "projects/04",
+    tag: "Project 4",
     image: "assets/img/projects/this-website.jpg",
-    text: "[Why a VS Code frame, why the gothic look, what you'd add next.]",
+    text: "[Why the gothic look, what you'd add next.]",
     facts: [["when", "December 2026"], ["built with", "HTML, CSS, JavaScript"]],
     link: { label: "Source on GitHub", href: "REPO" },
   },
   {
     kind: "links",
     title: "Find me",
-    tag: "end of string",
+    tag: "Links",
     text: "That's the whole string. Play it for real in GuitarMaster, or find me here:",
     links: [
       { label: "▶ GuitarMaster", href: "guitar.html", coral: true },
       { label: "GitHub", href: "GITHUB" },
-      { label: "about.md", href: "about.html" },
-      { label: "projects/", href: "projects.html" },
+      { label: "About", href: "about.html" },
+      { label: "Projects", href: "projects.html" },
     ],
   },
 ];

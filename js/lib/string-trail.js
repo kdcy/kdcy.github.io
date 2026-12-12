@@ -156,12 +156,13 @@ window.StringTrail = function (el, stops, { onView } = {}) {
     if (b.dataset.step) view(viewing + +b.dataset.step);
     else view(+b.dataset.view);
   });
-  // vertical wheel moves along the string, but only while there is somewhere to go
+  // sideways scrolling (trackpad swipe, Shift + wheel) moves along the string;
+  // plain up/down scrolling is left alone so the page still scrolls
   let wheelLock = 0;
   el.addEventListener(
     "wheel",
     (e) => {
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
       const dir = Math.sign(delta);
       if (!dir || (dir < 0 && viewing === 0) || (dir > 0 && viewing === n - 1)) return;
       e.preventDefault();

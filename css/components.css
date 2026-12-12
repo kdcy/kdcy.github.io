@@ -1,5 +1,5 @@
 /* ==========================================================
-   Components — page content inside the editor
+   Components — page content
    ========================================================== */
 
 /* ---------- page wrapper ---------- */
@@ -171,19 +171,6 @@
 /* ==========================================================
    ABOUT — markdown-document look
    ========================================================== */
-.frontmatter {
-  margin: 0 0 28px;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: var(--line-h);
-  color: var(--muted);
-  white-space: pre;
-}
-.frontmatter b {
-  color: var(--coral);
-  font-weight: 400;
-}
 .prose {
   max-width: 720px;
   font-size: 17px;
@@ -380,11 +367,14 @@
   -webkit-text-stroke: 6px var(--bg);
   paint-order: stroke fill;
 }
-.project__file {
-  margin: 0 0 6px;
-  font-family: var(--font-mono);
+.project__file,
+.kicker {
+  margin: 0 0 8px;
   font-size: 13px;
-  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
 }
 .project h2 {
   font-family: var(--font-gothic);
@@ -570,4 +560,55 @@
   border-left-width: 12px;
   border-top-width: 7px;
   border-bottom-width: 7px;
+}
+
+/* ---- About: each section in its own glass panel, numbered ---- */
+.panel {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 18px;
+  max-width: 820px;
+  margin: 0 auto 22px;
+  padding: 30px 34px 26px 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(243, 239, 232, 0.14);
+  background: rgba(42, 42, 42, 0.42);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.panel__num {
+  padding-top: 14px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--coral);
+  opacity: 0.8;
+}
+.panel .section-title {
+  margin: 0 0 16px;
+}
+.panel .timeline,
+.panel .chips,
+.panel .now-list,
+.panel .prose > :last-child {
+  margin-bottom: 0;
+}
+.page--about > header {
+  margin-bottom: 48px;
+}
+.page--about .callout {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 640px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 22px 20px;
+  }
+  .panel__num {
+    padding: 0;
+    text-align: left;
+  }
 }

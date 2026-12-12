@@ -13,8 +13,7 @@ html {
 :root {
   /* surfaces */
   --bg-deep: #1c1c1c;      /* title bar, activity bar */
-  --bg-side: #232323;      /* explorer */
-  --bg: #2a2a2a;           /* editor */
+  --bg: #2a2a2a;           /* page */
   --bg-raise: #353535;     /* cards, quote box */
   --bg-hover: #3d3d3d;
   --line: #3f3f3f;         /* hairlines */
@@ -40,14 +39,6 @@ html {
   /* ornate cross as a CSS mask (timeline bullets) */
   --cross-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' shape-rendering='crispEdges'><path d='M30 0h40v10h-40zM40 10h20v10h-20zM40 20h20v10h-20zM0 30h10v10h-10zM40 30h20v10h-20zM90 30h10v10h-10zM0 40h100v10h-100zM0 50h100v10h-100zM0 60h10v10h-10zM40 60h20v10h-20zM90 60h10v10h-10zM40 70h20v10h-20zM40 80h20v10h-20zM40 90h20v10h-20zM40 100h20v10h-20zM30 110h40v10h-40zM20 120h60v10h-60z'/></svg>");
 
-  /* sizing */
-  --titlebar-h: 34px;
-  --tabs-h: 38px;
-  --status-h: 24px;
-  --activity-w: 48px;
-  --sidebar-w: 250px;
-  --gutter-w: 52px;
-  --line-h: 22px;
 
   --radius: 14px;
   --radius-sm: 8px;
