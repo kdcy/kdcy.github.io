@@ -61,10 +61,19 @@
   min-width: 0;
 }
 .titlebar__logo {
-  width: 18px;
-  height: 24px;
-  color: var(--coral);
+  flex: none;
+  width: 26px;
+  height: 26px;
   margin-right: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1.5px var(--coral), 0 0 10px rgba(255, 142, 116, 0.35);
+}
+.titlebar__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .titlebar__burger {
   display: none;

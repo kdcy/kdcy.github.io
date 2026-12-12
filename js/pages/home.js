@@ -24,7 +24,11 @@
       <ul class="stop__body">${c.items.map((it) => `<li><b>${it.label}</b>${it.detail}</li>`).join("")}</ul>`,
     project: (c) => `
       <div class="chapter chapter--media">
-        <figure class="chapter__shot"><img src="${c.image}" alt="${c.title}" width="800" height="500" loading="lazy" /></figure>
+        <figure class="chapter__shot">${
+          c.video
+            ? `<a class="vid" href="${c.video}" target="_blank" rel="noopener" aria-label="Watch ${c.title} on YouTube"><img src="${c.image}" alt="" width="800" height="500" loading="lazy" /><span class="vid__play" aria-hidden="true"></span></a>`
+            : `<img src="${c.image}" alt="${c.title}" width="800" height="500" loading="lazy" />`
+        }</figure>
         <div>
           <p>${c.text}</p>
           <dl class="chapter__facts">${c.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>

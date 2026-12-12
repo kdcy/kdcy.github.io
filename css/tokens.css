@@ -3,7 +3,12 @@
    Palette: charcoal / cream / coral (from the "Wrapped" card)
    ========================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;800&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Pinyon+Script&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jacquard+24&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Pinyon+Script&display=swap");
+
+/* the pixel font has one weight: never smear it into a fake bold */
+html {
+  font-synthesis-weight: none;
+}
 
 :root {
   /* surfaces */
@@ -27,7 +32,7 @@
   --coral-soft: rgba(255, 142, 116, 0.14);
 
   /* type */
-  --font-gothic: "Grenze Gotisch", "Old English Text MT", serif;
+  --font-gothic: "Jacquard 24", "Old English Text MT", serif; /* pixel blackletter */
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
   --font-script: "Pinyon Script", "Segoe Script", cursive;

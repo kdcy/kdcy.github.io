@@ -35,7 +35,7 @@
     <header class="titlebar">
       <div class="titlebar__left">
         <button class="titlebar__burger" data-action="drawer" aria-label="Open file explorer">${icon("menu")}</button>
-        ${icon("orn-cross", "titlebar__logo")}
+        <a class="titlebar__logo" href="index.html" title="Home"><img src="assets/img/logo.jpg" alt="" width="256" height="256" /></a>
         <nav class="menubar" aria-hidden="true">
           <span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span>
         </nav>

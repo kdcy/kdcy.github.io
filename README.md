@@ -62,7 +62,7 @@ cream and coral. Hosted on GitHub Pages.
 │   │   ├── guitar-view.js    the playable guitar (drawn as a shadow)
 │   │   └── string-trail.js   sections laid along one string
 │   └── pages/            page-specific scripts (home.js, guitar.js)
-└── assets/img/           profile photo, project screenshots, favicon
+└── assets/img/           KDCY logo, painting logo + favicon, profile photo, video thumbnails
 ```
 
 ## Run locally
@@ -77,4 +77,4 @@ No build step. Open `index.html` in a browser, or use the VS Code **Live Server*
 | Cream | `#f3efe8` |
 | Coral | `#ff8e74` |
 
-Fonts: Grenze Gotisch (headings), Inter (body), JetBrains Mono (IDE), Pinyon Script (quotes).
+Fonts: Jacquard 24, a pixel blackletter (headings), Inter (body), JetBrains Mono (IDE), Pinyon Script (quotes).
